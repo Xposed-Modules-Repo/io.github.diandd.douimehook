@@ -1,0 +1,109 @@
+<div align="center">
+  <img src="./assets/icon.png" width="120" alt="DoubaoType UI Enhanced 图标" />
+
+# DoubaoType UI Enhanced
+
+一个用于 **豆包输入法（Doubao IME）界面美化与个性化** 的 Xposed 模块，移植自 [WeType UI Enhanced](https://github.com/NEORUAA/WeType_UI_Enhanced)。
+
+[![Android 12+](https://img.shields.io/badge/Android-12%2B-3DDC84?logo=android&logoColor=white)](https://github.com/Diandd/DoubaoType_UI_Enhanced#使用要求)
+[![LSPosed](https://img.shields.io/badge/LSPosed-Modern_API_102-5C6BC0)](https://github.com/Diandd/DoubaoType_UI_Enhanced#使用要求)
+![Jetpack Compose](https://img.shields.io/badge/UI-Jetpack%20Compose-blue)
+[![License](https://img.shields.io/badge/License-AGPLv3-orange)](https://github.com/Diandd/DoubaoType_UI_Enhanced/blob/main/LICENSE)
+
+</div>
+
+---
+
+## 功能
+
+### 豆包输入法美化
+
+- 自定义键盘背景颜色、透明度、模糊强度、平滑圆角与边缘高光
+- 自定义按键颜色、透明度与圆角，移除按键描边和阴影
+- 分别设置全局品牌强调色和候选词强调色
+- 调节首选词背景的透明度与圆角，分别设置首选词和拼音的左边距
+- 工具栏默认保留豆包原有的 Logo 和配色，支持导入 SVG 并调节图标大小、颜色与背景透明度
+- 展开候选词或切换到功能菜单、剪贴板、常用语、表情等面板时，沿用键盘背景与圆角
+- 适配定制工具栏、粘贴提示等界面与弹窗
+
+### 键盘布局与按键反馈
+
+- 全键盘、九键和数字键盘使用统一的按键样式，侧边符号栏跟随按键透明度
+- 浮动键盘采用更紧凑的按键布局，普通键盘高度保持不变
+- 键盘文字使用 SF Pro，功能键图标使用 SF Symbols，回车键图标随搜索、发送、完成等操作切换
+- 开启上滑输入后，数字和符号显示在字母上方
+- 按住滑动时，高亮固定在最初按下的键上
+- 可选「苹果风格按键音」，普通键、删除键和操作键分别使用微信输入法对应的音效
+
+### 外观预览与配置管理
+
+- 实时预览键盘、候选词和工具栏，点击预览中的「你好」或字母键可直接进入对应设置
+- 浅色 / 深色模式分别设置颜色、模糊强度和透明度，共用圆角、间距与图标形状
+- 一次保存两套配色，键盘自动跟随豆包输入法当前主题切换
+- 支持单独重置浅色配色、深色配色或通用外观
+- 通过剪贴板导入、导出整套 JSON 配置，包含两套配色与通用外观
+
+### 系统相关功能
+
+- **MIUI / HyperOS** 解锁豆包输入法的全面屏键盘优化限制，调整底栏切换键盘和剪贴板按钮的位置
+- **HyperOS** 支持高级材质与系统液态玻璃，可调节模糊、折射、厚度及高光
+- **ColorOS** 提供键盘质感视效选项，跟随系统的视觉模糊与流光轮廓
+
+## 效果预览
+
+<p align="center">
+  <img src="./assets/preview/light.png" width="280" alt="按键设置页中的浅色键盘预览" />
+  <img src="./assets/preview/dark.png" width="280" alt="按键设置页中的深色键盘预览" />
+</p>
+
+## 下载与反馈
+
+- [模块下载](https://github.com/Xposed-Modules-Repo/io.github.diandd.douimehook/releases/latest) · [项目源码](https://github.com/Diandd/DoubaoType_UI_Enhanced) · [问题反馈](https://github.com/Diandd/DoubaoType_UI_Enhanced/issues)
+- 请下载以 `.apk` 结尾的模块安装包。豆包输入法需单独安装。
+
+## 使用要求
+
+- Android 12 及以上
+- LSPosed 或其他支持现代 Xposed API 102 的框架
+- [豆包输入法官网安卓版](https://ime.doubao.com/h5)，当前适配版本为 1.5.11（arm64）
+
+### 安装与启用
+
+1. 安装模块，在 LSPosed 中启用 **DoubaoType 美化**（`io.github.diandd.douimehook`）。
+2. 作用域仅勾选 **豆包输入法**（`com.bytedance.android.doubaoime`）。
+3. 强行停止豆包输入法，重新调起键盘。
+
+### 设置入口
+
+- 点击键盘上的豆包 Logo，再点击功能菜单顶部的调色盘图标
+- 点击豆包输入法「关于」页面的 Logo
+- 通过桌面图标或 LSPosed 的模块设置进入，桌面图标可在「更多」中隐藏
+
+### 常用设置
+
+- **切换配色**　在预览下方选择「浅色」或「深色」，修改后点击右上角「保存」。可在「更多」中重置外观。
+- **启用按键音**　在「按键 → 深浅色共用」中开启「苹果风格按键音」并保存，同时开启豆包输入法的按键音。音量跟随豆包输入法，静音和振动模式下不播放。
+- **备份配置**　在首页「配置管理」中点击「导出配置到剪辑板」，将复制的 JSON 保存到本地。
+- **导入配置**　点击「导入配置」并粘贴 JSON。确认后会立即覆盖并保存整套外观，保留本机的按键音和桌面图标开关，建议先备份。
+
+## 测试环境与兼容性
+
+> 目前仅在 **HyperOS 4** 上进行过真机测试，其他系统及版本不保证能正常运行。
+
+- 豆包输入法更新后，部分功能可能需要重新适配。
+- 系统材质的可用性取决于机型、系统版本及视效开关。
+- MIUI / HyperOS 底栏适配仅对豆包输入法生效，无需勾选系统框架或其他输入法。
+
+## 开源致谢
+
+感谢原作者 [NEORUAA](https://github.com/NEORUAA) 开源 [WeType UI Enhanced](https://github.com/NEORUAA/WeType_UI_Enhanced)
+
+感谢项目 [MIUI_IME_Unlock (MIT)](https://github.com/RC1844/MIUI_IME_Unlock) 提供的 MIUI 全面屏键盘优化解锁功能
+
+感谢 [miuix](https://github.com/compose-miuix-ui/miuix) 提供的 Compose UI 库
+
+感谢 [Glasmio](https://github.com/NEORUAA/Glasmio) 提供的玻璃材质与高光实现
+
+## 开源许可
+
+项目源码沿用 [AGPL-3.0](https://github.com/Diandd/DoubaoType_UI_Enhanced/blob/main/LICENSE) 许可。字体、图标素材和按键音效的来源及使用说明见 [THIRD_PARTY_NOTICES](https://github.com/Diandd/DoubaoType_UI_Enhanced/blob/main/THIRD_PARTY_NOTICES)。
